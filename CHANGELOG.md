@@ -19,6 +19,13 @@ wpis 1.1.0 (optymalizacja protokołu izolowanego) zachowuje oryginalne, angielsk
 - `README.md` dopasowany do ostatecznej wersji artykułu (15.11.2026): wersje źródeł i odcisk
   korpusu, próg użyteczności, zakres odtwarzalności, mapa przebiegów i tabel artykułu
   na pliki repozytorium. Remis RRF w puli oznaczony jako analiza spoza artykułu.
+- `CITATION.cff`: `repository-code` wskazuje `github.com/mpysiek/Article_environment`, ten sam
+  adres co artykuł (repozytorium po zmianie nazwy).
+- `README.md`: przy remisach RRF w puli dopisane 90 list ze wskazanym kandydatem i jeden
+  odrzucony złoty dokument; nowa uwaga o platformie zapisanych przebiegów (Windows 11,
+  Python 3.13.15, bez archiwalnego logu z Linuksa); adres repozytorium w sekcji Citation.
+- `src/engines/retrievers.py`: docstring `_cache_key` opisuje klucz zgodnie z kodem
+  (SHA-1 z `id::title::text`, a nie z tekstu podawanego enkoderowi). Kod bez zmian.
 
 ---
 

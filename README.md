@@ -130,7 +130,13 @@ reported run used.
   sees it.
 * Not reported in the article: equal RRF scores at the cut of that pool are broken by list
   order (BM25 before dense) and are not covered by the `tie_*` fields. In v3 this order decided
-  the last pool slot in 1,748 of 5,550 lists. `scripts/rrf_pool_ties.py` counts these cases.
+  the last pool slot in 1,748 of 5,550 lists. The excluded candidate can be named only in 90
+  of them (dense rank 1–5); once it was the gold document (`ATTR-MAL-Dridex`, `sparse_b5`, on a
+  stratum where Hybrid-Reranker is not viable). `scripts/rrf_pool_ties.py` counts these cases.
+* Platform: the manifests of all three stored runs record Windows 11 and Python 3.13.15
+  (`python` and `platform` in `run_manifest.json`, also `outputs/logs/v3_pipeline_status.json`).
+  No log of a Linux run is archived here; GitHub Actions on Ubuntu runs only the tests and the
+  audit gate, not the benchmark.
 
 ## Names and counts in the article
 
@@ -150,7 +156,8 @@ reported run used.
 ## Citation
 
 See [`CITATION.cff`](CITATION.cff) or use **Cite this repository** on GitHub.
-Archived copy: [doi:10.5281/zenodo.24143623](https://doi.org/10.5281/zenodo.24143623).
+Repository: <https://github.com/mpysiek/Article_environment>.
+Archived copy of the code and results: [doi:10.5281/zenodo.24143623](https://doi.org/10.5281/zenodo.24143623).
 
 ## Licence
 

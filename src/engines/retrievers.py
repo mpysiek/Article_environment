@@ -271,10 +271,12 @@ class DenseFAISSRetriever(BaseRetriever):
 
     @staticmethod
     def _cache_key(doc: CTIDocument) -> str:
-        """Hash of the exact text that gets encoded.
+        """SHA-1 of ``id::title::text``.
 
-        Hashing rather than using the document text itself keeps ~12MB of key strings from
-        being rebuilt on every build_index.
+        The encoder receives ``title: text``, not this string, but both come from the same
+        fields: any change to the title or text gives a new key, hence a new vector. The id
+        keeps documents with identical content apart. Hashing rather than using the document
+        text itself keeps ~12MB of key strings from being rebuilt on every build_index.
         """
         payload = f"{doc.id}::{doc.title}::{doc.text}".encode("utf-8")
         return hashlib.sha1(payload).hexdigest()
