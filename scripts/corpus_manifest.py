@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Corpus manifest: records which 24,000 documents the article's runs used, without their text.
 
-The source texts cannot all be redistributed (CTIBench, ATT&CK and CVE records stay under their
-publishers' terms), so the repository ships a manifest instead of the corpus: one row per
-document, in corpus order, with its ID, type, source and SHA-256 hashes of its content.
+The repository ships a manifest instead of the corpus text: one row per document, in corpus
+order, with its ID, type, source and SHA-256 hashes of its content. The corpus itself is archived
+separately on Zenodo (doi:10.5281/zenodo.24143623); the manifest checks a downloaded or locally
+assembled copy against it.
 
     # write the manifest from a corpus file (done once, on the corpus used in the article)
     python scripts/corpus_manifest.py build \

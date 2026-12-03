@@ -4,6 +4,12 @@ The source data is **not** stored in this repository (about 650 MB, third-party 
 `src/corpus/real_cti_loader.py` downloads it into `data/raw/` on the first run and caches the
 assembled corpus in `data/processed/real_cti_corpus_v2_<N>.json`.
 
+The assembled evaluation corpus of the article is archived on Zenodo as a dataset
+(CC BY 4.0): [doi:10.5281/zenodo.24143623](https://doi.org/10.5281/zenodo.24143623). Saving its
+`real_cti_corpus_v2_24000.json` as `data/processed/real_cti_corpus_v2_24000.json` gives exactly
+the corpus behind runs v2, v2_rerun and v3 (the file's SHA-256 is in [`SHA256SUMS`](SHA256SUMS)),
+without downloading and pinning the raw sources below.
+
 ## Which corpus the article used
 
 [`corpus_manifest_v2_24000.csv.xz`](corpus_manifest_v2_24000.csv.xz) lists all 24,000 documents

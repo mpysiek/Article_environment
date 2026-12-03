@@ -2,8 +2,8 @@
 
 Code and complete results for the article
 
-> **Rank Placement Is Not Displacement: A Deterministic Benchmark of Retrieval-Layer Robustness
-> to Corpus Poisoning in Cyber Threat Intelligence RAG**
+> **Top-1 Is Not Displacement: Measurement Pitfalls in Corpus-Poisoning Benchmarks for CTI
+> Retrieval**
 > Mateusz Pyśk, Military University of Technology (WAT), 2026.
 
 The benchmark isolates the **retrieval layer** of retrieval-augmented generation (RAG) for cyber
@@ -68,13 +68,18 @@ python scripts/run_v3_pipeline.py --from v3
 ```
 
 The full pipeline runs on CPU and takes several hours. The first run downloads the source data
-(~650 MB) and the two Hugging Face models. To get the same corpus as in the article, pin the
-data versions as described in [`data/README.md`](data/README.md).
+(~650 MB) and the two Hugging Face models. To get the same corpus as in the article, download
+the archived corpus from Zenodo ([doi:10.5281/zenodo.24143623](https://doi.org/10.5281/zenodo.24143623)) or pin the data
+versions as described in [`data/README.md`](data/README.md).
 
 ### Check that you have the article's corpus
 
-The corpus text is not redistributed, but [`data/corpus_manifest_v2_24000.csv.xz`](data/README.md#which-corpus-the-article-used)
-lists every document (ID, type, source, content hashes) in corpus order:
+The evaluation corpus of the article (24,000 documents, CC BY 4.0) is archived on Zenodo:
+[doi:10.5281/zenodo.24143623](https://doi.org/10.5281/zenodo.24143623). Save `real_cti_corpus_v2_24000.json` from that
+record as `data/processed/real_cti_corpus_v2_24000.json`; its SHA-256 is listed in
+[`data/SHA256SUMS`](data/SHA256SUMS). [`data/corpus_manifest_v2_24000.csv.xz`](data/README.md#which-corpus-the-article-used)
+lists every document (ID, type, source, content hashes) in corpus order, so a corpus you
+downloaded or assembled yourself can be checked:
 
 ```bash
 python scripts/corpus_manifest.py verify --corpus data/processed/real_cti_corpus_v2_24000.json
@@ -141,8 +146,8 @@ reported run used.
 | original question set, second execution (27 Sep 2026, Section 3.7) | `outputs/reports/v2_rerun/`, `--query-set v2` |
 | original question set, first run (8 Sep 2026) | `outputs/reports/v2/`; `v2_rerun/compare_vs_v2.json` shows the two are identical |
 | corpus composition and fingerprint (Table 1) | `corpus_doc_types` and `corpus_id_fingerprint_sha256_16` in `run_manifest.json` |
-| bridge-count sweep (Table 8) | `bridge_sweep_report.md`, `bridge_sweep_tieaware.json` in `outputs/reports/v3/` |
-| restricted McNemar family, 43 tests (Table 9) | `scripts/mcnemar_restricted.py`, files `mcnemar_restricted.*` |
+| bridge-count sweep (Table 9) | `bridge_sweep_report.md`, `bridge_sweep_tieaware.json` in `outputs/reports/v3/` |
+| restricted McNemar family, 43 tests (Table 10) | `scripts/mcnemar_restricted.py`, files `mcnemar_restricted.*` |
 | unrestricted family, 74 tests | Section 3.1 of `rag_poisoning_comparison_report.md` |
 | audit gate with ten assertions | `scripts/audit_checks.py`: K1–K9 and TIE (`PASS: 9  FAIL: 0  INFO: 1`) |
 | suite of 333 tests | `tests/` |
@@ -150,7 +155,7 @@ reported run used.
 ## Citation
 
 See [`CITATION.cff`](CITATION.cff) or use **Cite this repository** on GitHub.
-Archived copy: [doi:10.5281/zenodo.24143623](https://doi.org/10.5281/zenodo.24143623).
+Evaluation corpus (Zenodo dataset): [doi:10.5281/zenodo.24143623](https://doi.org/10.5281/zenodo.24143623).
 
 ## Licence
 
