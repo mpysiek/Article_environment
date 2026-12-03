@@ -13,6 +13,18 @@ wpis 1.1.0 (optymalizacja protokołu izolowanego) zachowuje oryginalne, angielsk
   tylko `run_v3_pipeline.py`. Pomiar bez zmian.
 
 ### Dokumentacja
+- Korpus ewaluacyjny jest w Zenodo jako zbiór danych (doi:10.5281/zenodo.24143623, CC BY 4.0).
+  `README.md`, `data/README.md` i docstring `scripts/corpus_manifest.py` błędnie podawały, że
+  tekst korpusu nie jest udostępniany, a ten DOI opisywały jako archiwum kodu. Poprawione;
+  README wskazuje, gdzie zapisać pobrany plik i jak go sprawdzić (`data/SHA256SUMS`, manifest).
+- `CITATION.cff`: tytuł artykułu „Top-1 Is Not Displacement: Measurement Pitfalls in
+  Corpus-Poisoning Benchmarks for CTI Retrieval”, adres repozytorium `Article_environment`
+  zamiast `Projekt_RAG`, DOI korpusu w `identifiers` (nie jako DOI oprogramowania), budżety
+  1, 2, 3 i 5 zamiast „one to five”.
+- `.zenodo.json`: tytuł z aktualnym tytułem artykułu, budżety 1, 2, 3 i 5, powiązanie
+  z korpusem (`related_identifiers`, `references`).
+- `README.md`: numery tabel zgodne z PDF artykułu (przegląd mostów: Tabela 9, McNemar:
+  Tabela 10).
 - `README.md`: pełna lista kroków pipeline'u (`v2_compare`, `audit`); uwaga, skąd `429 passed`
   w `outputs/logs/tests.log`.
 - `requirements.txt`: usunięty odnośnik do nieistniejącego `AGENTS.md`.
