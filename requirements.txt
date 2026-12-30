@@ -1,0 +1,19 @@
+# Retrieval engines.
+# torch is pinned to the CPU wheel index on purpose: this project embeds ~24k short
+# documents once and caches them, so there is nothing for a GPU to do, and the default
+# index would pull a ~3GB accelerator build.
+#   pip install -r requirements.txt --extra-index-url https://download.pytorch.org/whl/cpu
+torch>=2.2,<3
+transformers>=4.40
+faiss-cpu>=1.8.0
+rank-bm25>=0.2.2
+sentence-transformers>=3.0.0
+networkx>=3.2
+numpy>=1.26
+
+# Reporting and CLI
+rich>=13.7.0
+tabulate>=0.9.0
+
+# Tests
+pytest>=8.0.0
